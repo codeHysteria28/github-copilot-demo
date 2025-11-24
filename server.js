@@ -20,7 +20,7 @@ app.get('/api/tasks', (req, res) => {
 
 // POST /api/tasls -> {title: string, done?: boolena} validate with zod
 const taskSchema = z.object({
-    title: z.string().min(1).trim().min(1, 'Title cannot be empty or only whitespace'),
+    title: z.string().trim().min(1, 'Title cannot be empty or only whitespace'),
     done: z.boolean().optional().default(false),
 });
 
@@ -59,7 +59,7 @@ app.put('/api/tasks/:id', (req, res) => {
     
     try {
         const updateSchema = z.object({
-            title: z.string().min(1).trim().min(1, 'Title cannot be empty or only whitespace').optional(),
+            title: z.string().trim().min(1, 'Title cannot be empty or only whitespace').optional(),
             done: z.boolean().optional(),
         }).refine(data => data.title !== undefined || data.done !== undefined, {
             message: 'At least one field (title or done) must be provided'
